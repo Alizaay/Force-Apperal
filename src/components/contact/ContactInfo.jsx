@@ -90,7 +90,7 @@ const ContactInfo = () => {
         border: "1px solid #e5ded6",
       }}>
         <iframe
-          title="Forge Apparel location"
+          title="GillTradeCorp location"
           src={mapEmbedUrl}
           width="100%"
           height="200"

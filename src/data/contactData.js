@@ -1,8 +1,8 @@
 export const contactInfo = [
   {
     title: "Email",
-    value: "info@forgeapparel.com",
-    href: "mailto:info@forgeapparel.com",
+    value: "info@gilltradecorp.com",
+    href: "mailto:info@gilltradecorp.com",
     type: "email",
   },
   {

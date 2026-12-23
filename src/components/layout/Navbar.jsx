@@ -69,7 +69,7 @@ const Navbar = () => {
             color: "#111",
             textDecoration: "none",
           }}>
-            Forge Apparel
+            GillTradeCorp
           </Link>
 
           {/* Desktop CTA */}
@@ -281,7 +281,7 @@ const Navbar = () => {
             fontSize: "18px", fontWeight: 900, textTransform: "uppercase",
             letterSpacing: "-0.5px", color: "#111", textDecoration: "none",
           }}>
-            Forge Apparel
+            GillTradeCorp
           </Link>
           <button onClick={() => setMobileOpen(false)} style={{
             background: "none", border: "none", cursor: "pointer",

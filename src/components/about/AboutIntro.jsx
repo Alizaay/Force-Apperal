@@ -35,7 +35,7 @@ const AboutIntro = () => {
             letterSpacing: "-0.8px",
             color: "#111",
           }} className="about-intro-title">
-            Forge Apparel Was Built To Redefine Custom Uniforms And
+            GillTradeCorp Was Built To Redefine Custom Uniforms And
             Professional Apparel Manufacturing.
           </h2>
 

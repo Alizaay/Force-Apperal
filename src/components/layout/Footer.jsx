@@ -5,7 +5,7 @@ const Footer = () => {
         <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "60px" }}>
           <div>
             <h2 className="footer-brand" style={{ fontSize: "36px", fontWeight: 900, textTransform: "uppercase", letterSpacing: "-2px", color: "#111", marginBottom: "20px" }}>
-              Forge Apparel
+              GillTradeCorp
             </h2>
             <p style={{ fontSize: "12px", lineHeight: 1.5, color: "#9b9b9b", maxWidth: "280px" }}>
               Engineered for precision. Built for the elite. The global standard in high-performance textile solutions.
@@ -18,8 +18,8 @@ const Footer = () => {
             </h3>
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "12px", lineHeight: 1, color: "#9b9b9b" }}>
               <p>Industrial Hub 04, Sector 12</p>
-              <p>Forge Precision Plaza</p>
-              <p>info@forgeapparel.com</p>
+              <p>GillTradeCorp Plaza</p>
+              <p>info@gilltradecorp.com</p>
             </div>
           </div>
 
@@ -37,7 +37,7 @@ const Footer = () => {
 
         <div style={{ borderTop: "1px solid silver", marginTop: "60px", paddingTop: "24px", textAlign: "center" }}>
           <p className="footer-copy" style={{ fontSize: "10px", textTransform: "uppercase", letterSpacing: "1.5px", color: "#555" }}>
-            © 2024 Forge Apparel. Designed by Alliance Software Solutions. All Rights Reserved.
+            © 2024 GillTradeCorp. Designed by Alliance Software Solutions. All Rights Reserved.
           </p>
         </div>
       </div>

@@ -7,7 +7,7 @@ const AboutHero = () => {
     <section className="about-hero-section" style={{ position: "relative", width: "100%", height: "620px", overflow: "hidden" }}>
       <img
         src={heroImage}
-        alt="About Forge Apparel"
+        alt="About GillTradeCorp"
         style={{
           position: "absolute",
           inset: 0,
