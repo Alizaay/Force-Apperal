@@ -1,4 +1,4 @@
-# Force-Apperal
+# GillTradeCorp
 
 Deployed demo (Vercel): https://force-apparel.vercel.app
 
