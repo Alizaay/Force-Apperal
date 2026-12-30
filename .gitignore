@@ -14,6 +14,15 @@ dist
 dist-ssr
 *.local
 
+# PHP API secrets and local uploads
+api/config.php
+uploads/categories/*
+uploads/products/*
+uploads/home/*
+!uploads/categories/.gitkeep
+!uploads/products/.gitkeep
+!uploads/home/.gitkeep
+
 # Editor directories and files
 .vscode
 !.vscode/extensions.json

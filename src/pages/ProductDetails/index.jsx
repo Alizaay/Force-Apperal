@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import MainLayout from "../../layouts/MainLayout";
@@ -7,14 +8,91 @@ import ProductTabs from "../../components/product/ProductTabs";
 import RelatedProducts from "../../components/product/RelatedProducts";
 
 import { productsData } from "../../data/productsData";
+import { fetchProduct, fetchProducts, resolveMediaUrl } from "../../services/api";
+import { fallbackProductImage } from "../../data/fallbackCatalog";
+
+function splitList(value) {
+  if (Array.isArray(value)) return value.filter(Boolean);
+  if (!value) return [];
+  return String(value)
+    .split(/[,|\n]/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function mapApiProduct(product) {
+  const image = resolveMediaUrl(product.image, fallbackProductImage);
+  const gallery = (product.gallery?.length ? product.gallery : [product.image])
+    .filter(Boolean)
+    .map((item) => resolveMediaUrl(item, image));
+
+  return {
+    ...product,
+    image,
+    gallery: gallery.length ? gallery : [image],
+    shortDescription: product.short_desc || product.shortDescription || "",
+    info: [
+      { label: "MOQ", value: product.moq || "—" },
+      { label: "Category", value: product.category_title || "—" },
+    ],
+    colors: product.colors || ["#111111", "#ffffff", "#e1811f"],
+    customization: splitList(product.customization).length ? splitList(product.customization) : ["Custom branding"],
+    tabs: {
+      Description: product.description || product.short_desc || "",
+      Specifications: product.specifications || "",
+      "Fabric Details": product.fabric_details || "",
+      Customization: Array.isArray(product.customization)
+        ? product.customization.join(", ")
+        : String(product.customization || ""),
+    },
+  };
+}
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const fallback = productsData.find((item) => item.id === Number(id)) || productsData[0];
+  const [product, setProduct] = useState(fallback);
+  const [relatedProducts, setRelatedProducts] = useState(
+    productsData.filter((item) => item.id !== fallback.id).slice(0, 4)
+  );
 
-  const product =
-    productsData.find((item) => item.id === Number(id)) || productsData[0];
+  useEffect(() => {
+    let cancelled = false;
 
-  const relatedProducts = productsData.filter((item) => item.id !== product.id);
+    async function load() {
+      try {
+        const apiProduct = await fetchProduct(id);
+        if (cancelled) return;
+        const mapped = mapApiProduct(apiProduct);
+        setProduct(mapped);
+
+        const related = await fetchProducts({
+          category_slug: apiProduct.category_slug,
+        });
+        if (cancelled) return;
+        setRelatedProducts(
+          (related || [])
+            .filter((item) => item.id !== mapped.id)
+            .slice(0, 4)
+            .map((item) => ({
+              id: item.id,
+              title: item.title,
+              image: resolveMediaUrl(item.image, fallbackProductImage),
+            }))
+        );
+      } catch {
+        if (cancelled) return;
+        const local = productsData.find((item) => item.id === Number(id)) || productsData[0];
+        setProduct(local);
+        setRelatedProducts(productsData.filter((item) => item.id !== local.id).slice(0, 4));
+      }
+    }
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   return (
     <MainLayout>

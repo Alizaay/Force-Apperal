@@ -1,12 +1,36 @@
 import { Link } from "react-router-dom";
 
-const stats = [
+const defaultStats = [
   { value: "18+", label: "Years\nCrafting" },
   { value: "156k+", label: "Units\nShipped" },
   { value: "100%", label: "Custom Built" },
 ];
 
-const HeroSection = ({ heroImage }) => {
+function highlightHeading(text, accents) {
+  if (!text) return null;
+  const pattern = new RegExp(`(${accents.map((item) => item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+  const parts = String(text).split(pattern);
+  return parts.map((part, index) => {
+    const isAccent = accents.some((accent) => accent.toLowerCase() === part.toLowerCase());
+    return isAccent ? (
+      <span key={`${part}-${index}`} style={{ color: "#e1811f" }}>{part}</span>
+    ) : (
+      <span key={`${part}-${index}`}>{part}</span>
+    );
+  });
+}
+
+const HeroSection = ({ heroImage, settings = {} }) => {
+  const heading = settings.hero_heading || "Performance Meets Style";
+  const headingLine2 = settings.hero_heading_line2 || "In Every Stitch";
+  const subtext = settings.hero_subtext || "Discover premium-quality sportswear and professional apparel crafted for comfort, durability, and impact. From team kits to workplace uniforms, we deliver solutions that match your standards.";
+  const ctaText = settings.hero_cta_text || "Request custom order";
+  const stats = [
+    { value: settings.stat1_value || defaultStats[0].value, label: settings.stat1_label || defaultStats[0].label },
+    { value: settings.stat2_value || defaultStats[1].value, label: settings.stat2_label || defaultStats[1].label },
+    { value: settings.stat3_value || defaultStats[2].value, label: settings.stat3_label || defaultStats[2].label },
+  ];
+
   return (
     <section className="hero-section" style={{ backgroundColor: "#f4f4f4", width: "100%", padding: "70px 0 80px" }}>
       <div className="hero-container" style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 40px" }}>
@@ -34,11 +58,10 @@ const HeroSection = ({ heroImage }) => {
             fontFamily: "'Montserrat', 'Inter', sans-serif",
           }}>
             <span className="hero-title-line" style={{ display: "block", whiteSpace: "nowrap" }}>
-              Performance{" "}
-              <span style={{ color: "#e1811f" }}>Meets Style</span>
+              {highlightHeading(heading, ["Meets Style"])}
             </span>
             <span className="hero-title-line" style={{ display: "block", whiteSpace: "nowrap" }}>
-              <span style={{ color: "#e1811f" }}>In</span> Every Stitch
+              {highlightHeading(headingLine2, ["In"])}
             </span>
           </h1>
 
@@ -51,9 +74,7 @@ const HeroSection = ({ heroImage }) => {
               marginBottom: "28px",
               maxWidth: "440px",
             }}>
-              Discover premium-quality sportswear and professional apparel crafted
-              for comfort, durability, and impact. From team kits to workplace
-              uniforms, we deliver solutions that match your standards.
+              {subtext}
             </p>
 
             <Link
@@ -73,7 +94,7 @@ const HeroSection = ({ heroImage }) => {
                 marginBottom: "48px",
               }}
             >
-              Request custom order
+              {ctaText}
             </Link>
 
             {/* Stats */}

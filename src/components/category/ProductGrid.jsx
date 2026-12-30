@@ -1,11 +1,15 @@
 import ProductCard from "./ProductCard";
 
-const ProductGrid = ({ products }) => {
+const ProductGrid = ({ products, sort, onSortChange, filtered = false }) => {
   return (
     <div style={{ flex: 1, minWidth: 0 }}>
-      {/* Sort dropdown */}
-      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "20px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "20px", flexWrap: "wrap" }}>
+        <p style={{ margin: 0, fontSize: "13px", color: "#777" }}>
+          {products.length} {products.length === 1 ? "product" : "products"}
+        </p>
         <select
+          value={sort}
+          onChange={(event) => onSortChange(event.target.value)}
           style={{
             height: "36px",
             padding: "0 14px",
@@ -18,25 +22,43 @@ const ProductGrid = ({ products }) => {
             color: "#333",
           }}
         >
-          <option>Features</option>
-          <option>Newest</option>
-          <option>Popular</option>
+          <option value="featured">Featured</option>
+          <option value="newest">Newest</option>
+          <option value="popular">Popular</option>
         </select>
       </div>
 
-      {/* Product cards grid */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: "20px",
-        }}
-        className="product-grid"
-      >
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      {products.length === 0 ? (
+        <div style={{
+          backgroundColor: "#f7f4ef",
+          border: "1px solid #efe7dd",
+          borderRadius: "8px",
+          padding: "48px 24px",
+          textAlign: "center",
+        }}>
+          <h3 style={{ margin: "0 0 8px 0", fontSize: "20px", color: "#111" }}>
+            {filtered ? "No matching products" : "No products yet"}
+          </h3>
+          <p style={{ margin: 0, fontSize: "14px", color: "#777" }}>
+            {filtered
+              ? "Try a different search or clear the filters to see more products."
+              : "This category does not have products yet. Check back soon."}
+          </p>
+        </div>
+      ) : (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: "20px",
+          }}
+          className="product-grid"
+        >
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
 
       <style>{`
         .product-card {

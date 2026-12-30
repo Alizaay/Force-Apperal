@@ -8,6 +8,8 @@ import Portfolio from "../pages/Portfolio";
 import Blog from "../pages/Blog";
 import FAQ from "../pages/FAQ";
 import Contact from "../pages/Contact";
+import AdminLogin from "../pages/admin/Login";
+import AdminDashboard from "../pages/admin/Dashboard";
 
 const AppRoutes = () => {
   return (
@@ -27,6 +29,9 @@ const AppRoutes = () => {
       <Route path="/category/:slug" element={<CategoryPage />} />
       
       <Route path="/product/:id" element={<ProductDetails />} />
+
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin" element={<AdminDashboard />} />
     </Routes>
   );
 };
