@@ -1,16 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
-
-const categories = [
-  { title: "Formal Wear",     description: "Blazer, Blouses, shirts....",       path: "/category/formal-wear",     featured: true },
-  { title: "Sports Wear",     description: "Polo Boys & Girls, Shots...",        path: "/category/sports-wear" },
-  { title: "Work Wear",       description: "HI VIS, HI VIS Pants...",            path: "/category/work-wear" },
-  { title: "Sports Uniform",  description: "Sports Kits, Fleece, Gym....",       path: "/category/sports-uniform" },
-  { title: "Hospitality",     description: "Aprons, Chef Uniform",               path: "/category/hospitality" },
-  { title: "Health Care",     description: "Scrubs",                             path: "/category/health-care" },
-  { title: "Accessories",     description: "Ties, Bags, Duffle Bags",            path: "/category/accessories" },
-];
+import { useCatalog } from "../../hooks/useCatalog";
 
 const navLinks = [
   { title: "About Us",   path: "/about" },
@@ -34,6 +25,17 @@ const Navbar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen]     = useState(false);
   const location = useLocation();
+  const { categories: catalogCategories } = useCatalog();
+  const categories = useMemo(
+    () =>
+      catalogCategories.map((item, index) => ({
+        title: item.title,
+        description: item.subtitle || item.description || "",
+        path: `/category/${item.slug}`,
+        featured: index === 0,
+      })),
+    [catalogCategories]
+  );
 
   /* active helpers */
   const isCategoryActive = location.pathname.startsWith("/category");

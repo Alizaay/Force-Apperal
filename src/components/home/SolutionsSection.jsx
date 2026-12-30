@@ -9,7 +9,11 @@ const bullets = [
   "we help brands and teams stand out with confidence.",
 ];
 
-const SolutionsSection = () => {
+const SolutionsSection = ({ settings = {} }) => {
+  const image1 = settings.solutions_image_1 || mainSolution;
+  const image2 = settings.solutions_image_2 || workWear;
+  const image3 = settings.solutions_image_3 || heroImage;
+  const image4 = settings.solutions_image_4 || formalWear;
   return (
     <section className="solutions-section" style={{ backgroundColor: "#f3efea", width: "100%", padding: "70px 0" }}>
       <div className="solutions-container" style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 40px", textAlign: "center" }}>
@@ -38,17 +42,17 @@ const SolutionsSection = () => {
 
           <div className="solutions-collage" style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gridTemplateRows: "1fr 1fr", gap: "10px", height: "340px" }}>
             <div style={{ gridRow: "1 / 3", backgroundColor: "#fff", borderRadius: "6px", padding: "8px", overflow: "hidden" }}>
-              <img src={mainSolution} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px" }} />
+              <img src={image1} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px" }} />
             </div>
             <div style={{ backgroundColor: "#fff", borderRadius: "6px", padding: "8px", overflow: "hidden" }}>
-              <img src={workWear} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px" }} />
+              <img src={image2} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px" }} />
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
               <div style={{ backgroundColor: "#fff", borderRadius: "6px", padding: "8px", overflow: "hidden" }}>
-                <img src={heroImage} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px" }} />
+                <img src={image3} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px" }} />
               </div>
               <div style={{ backgroundColor: "#fff", borderRadius: "6px", padding: "8px", overflow: "hidden" }}>
-                <img src={formalWear} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px" }} />
+                <img src={image4} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "4px" }} />
               </div>
             </div>
           </div>

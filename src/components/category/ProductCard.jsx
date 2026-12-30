@@ -18,7 +18,7 @@ const ProductCard = ({ product }) => {
             {product.title}
           </h3>
           <p style={{ fontSize: "12px", color: "#777", margin: "0 0 3px 0" }}>{product.moq}</p>
-          <p style={{ fontSize: "12px", color: "#777", margin: "0 0 14px 0" }}>{product.desc}</p>
+          <p style={{ fontSize: "12px", color: "#777", margin: "0 0 14px 0" }}>{product.desc || product.short_desc}</p>
         </Link>
 
         <Link

@@ -2,23 +2,27 @@ import MainLayout from "../../layouts/MainLayout";
 
 import HeroSection from "../../components/home/HeroSection";
 import CollectionSection from "../../components/home/CollectionsSection";
+import FeaturedProductsSection from "../../components/home/FeaturedProductsSection";
 import SolutionsSection from "../../components/home/SolutionsSection";
 import WhyChooseUs from "../../components/home/WhyChooseUs";
 import CTASection from "../../components/home/CTASection";
-
-// images
-import heroImage from "../../assets/images/heroImage.png";
-// images
+import { useCatalog } from "../../hooks/useCatalog";
 
 const Home = () => {
+  const { homeSettings, featuredProducts } = useCatalog();
+
   return (
     <MainLayout>
 
-      <HeroSection heroImage={heroImage} />
+      <HeroSection heroImage={homeSettings.hero_image} settings={homeSettings} />
 
       <CollectionSection />
 
-      <SolutionsSection />
+      {featuredProducts.length > 0 && (
+        <FeaturedProductsSection products={featuredProducts} />
+      )}
+
+      <SolutionsSection settings={homeSettings} />
 
       <WhyChooseUs />
 

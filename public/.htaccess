@@ -1,0 +1,15 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /
+
+# Serve the PHP API and uploaded media as real files.
+RewriteRule ^api/ - [L]
+RewriteRule ^uploads/ - [L]
+
+# Existing files and directories (JS, CSS, images, etc.)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# React Router SPA routes: /admin, /admin/login, /category/..., /product/...
+RewriteRule ^ index.html [L]
